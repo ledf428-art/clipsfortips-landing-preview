@@ -1,0 +1,5 @@
+Fonts in /fonts/captions are subsets (Basic Latin and Russian Cyrillic) of:
+- Russo One, Copyright (c) 2011-2012, Jovanny Lemonad
+- Montserrat (Black, ExtraBold), Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+- Oswald (Bold), Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+All are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org

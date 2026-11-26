@@ -1,0 +1,1 @@
+var e=1e6;function t(e){return Math.max(0,e.total-(e.cover??0))}export{t as n,e as t};

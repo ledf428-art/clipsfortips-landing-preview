@@ -1,0 +1,1 @@
+import{t as e}from"./Br8f_06B.js";import{A as t,B as n,t as r,tt as i}from"./CCE42RpC.js";import{E as a}from"#entry";var o=n({__name:`login`,setup(n){let{t:o}=r();return a({title:()=>o(`Вход в ClipsForTips`,`Log in to ClipsForTips`)}),(n,r)=>{let a=e;return i(),t(a,{mode:`login`})}}});export{o as default};

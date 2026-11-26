@@ -1,0 +1,1 @@
+import{t as e}from"./Y3KILJKv.js";import"./B09X9U2C.js";import{A as t,B as n,tt as r}from"./CCE42RpC.js";var i=n({__name:`support`,setup(n){return(n,i)=>{let a=e;return r(),t(a)}}});export{i as default};

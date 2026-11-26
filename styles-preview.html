@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caption styles — ClipsForTips</title>
+
+<style>
+  /* Открытая страница с примерами стилей подписей: без ключа, для разработчика сайта. Плитки — те же, что на странице запуска (styles-demo.js). */
+  :root { --bg:#1a1b20; --panel:#22242b; --line:#31343e; --ink:#f2f1ec; --dim:#9c9eaa; --acc:#ffe11a; --acc-ink:#1a1700;
+    --display:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:1120px; margin:0 auto; padding:40px 16px 72px; }
+  h1 { margin:0; font:italic 800 44px/1 var(--display); letter-spacing:.005em; }
+  .lede { max-width:68ch; margin:12px 0 0; color:var(--dim); }
+  code { font:13px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:28px 16px; margin:36px 0 0; padding:0; list-style:none; }
+  .card .sd { border-radius:10px; cursor:pointer; }
+  .name { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; margin:12px 0 0; font-size:17px; font-weight:650; }
+  .def { padding:2px 7px; border-radius:5px; background:var(--acc); color:var(--acc-ink); font-size:11px; font-weight:700; letter-spacing:.02em; }
+  .id { margin:4px 0 0; color:var(--dim); font-size:13px; }
+  .id code { padding:2px 6px; border-radius:5px; background:var(--panel); color:var(--ink); user-select:all; }
+  .label { margin:8px 0 0; color:var(--dim); font-size:14px; }
+  .err { margin:36px 0 0; padding:14px 16px; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+</style>
+<style>
+body.single-preview, .single-preview main { margin:0; padding:0; overflow:hidden; background:transparent; max-width:none; }
+.single-preview h1, .single-preview .name, .single-preview .label, .single-preview .id, .single-preview #grid ~ *, .single-preview .lede { display:none; }
+.single-preview #grid { display:block; margin:0; padding:0; }
+.single-preview .card { padding:0; border:0; background:transparent; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Caption styles</h1>
+  <p class="lede">Each preview shows how words appear in an edited clip. Use the <code>id</code> field in clipping requests. <code>GET /api/styles</code> returns the same catalog.</p>
+  <ul class="grid" id="grid"></ul>
+</main>
+
+<script type="module">
+import { captionStyleCatalog, loadStyleDemoCss, styleDemo } from './styles-demo.js';
+const locale = localStorage.getItem('clipreview-locale') === 'ru' ? 'ru' : 'en';
+const t = (ru, en) => locale === 'ru' ? ru : en;
+document.documentElement.lang = locale;
+document.title = t('Стили подписей — ClipsForTips', 'Caption styles — ClipsForTips');
+document.querySelector('h1').textContent = t('Стили подписей', 'Caption styles');
+if (locale === 'ru') {
+  document.querySelector('.lede').innerHTML = 'В каждой плитке слова появляются так же, как в готовом ролике. В запрос на нарезку идёт значение из поля <code>id</code>. Тот же список отдаёт <code>GET /api/styles</code>.';
+}
+await loadStyleDemoCss();
+
+const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const grid = document.getElementById('grid');
+const focus = new URLSearchParams(location.search).get('style');
+if (focus) document.body.classList.add('single-preview');
+
+const { default: def, styles } = captionStyleCatalog;
+const demos = styles.filter((s) => !focus || s.id === focus).map((s) => {
+  const demo = styleDemo(s.id, locale), card = el('li', 'card'), name = el('p', 'name', s.name), id = el('p', 'id', 'id: ');
+  if (s.id === def) name.append(el('span', 'def', t('по умолчанию', 'default')));
+  id.append(el('code', '', s.id));
+  demo.el.title = t('Проиграть ещё раз', 'Play again');
+  demo.el.onclick = () => { if (!demo.playing) demo.play(); }; // при выключенной анимации в системе плитка стоит стоп-кадром и играет по клику
+  const label = t(s.label, s.labelEn);
+  card.append(demo.el, name, id, el('p', 'label', label[0].toUpperCase() + label.slice(1)));
+  grid.append(card);
+  return demo;
+});
+Promise.all(demos.map((d) => d.fit())).then(() => { if (motionOK) demos.forEach((d, i) => setTimeout(() => { d.loop = !focus; d.play(); }, 200 + i * 110)); });
+</script>
+</body>
+</html>

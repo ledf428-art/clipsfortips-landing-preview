@@ -1,0 +1,3 @@
+html, body, #replay { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #17111d; }
+#replay .replayer-wrapper { transform-origin: top left; }
